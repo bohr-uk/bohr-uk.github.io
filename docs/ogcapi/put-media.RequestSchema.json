@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"multipart/form-data":{"schema":{"type":"object","properties":{"filename":{"type":"array","description":"One or more JPEG or PNG image files.","items":{"type":"string","format":"binary"}}},"required":["filename"]}}}}}

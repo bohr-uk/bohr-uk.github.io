@@ -1,0 +1,1 @@
+{"parameters":[{"name":"collectionId","in":"path","description":"A known collection ID.","required":true,"schema":{"type":"string"},"example":"survey_indication"},{"name":"itemId","in":"path","description":"A feature ID which is the identifier(id) for the feature.","required":true,"schema":{"type":"string","format":"uuid"},"example":"00000000-0000-0000-0000-000000000000"}]}
