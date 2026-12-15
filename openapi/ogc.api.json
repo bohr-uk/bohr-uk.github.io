@@ -573,6 +573,269 @@
                     }
                 }
             }
+        },
+        "/v1/collections/{collectionId}/items/{itemId}/media": {
+            "get": {
+                "security": [
+                    {
+                        "api-key": [],
+                        "oauth2": []
+                    }
+                ],
+                "tags": ["Features"],
+                "summary": "Retrieve a list of stored media for a feature from the feature collection",
+                "operationId": "getMedia",
+                "parameters": [
+                    {
+                        "name": "collectionId",
+                        "in": "path",
+                        "description": "A known collection ID.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "survey_indication"
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "path",
+                        "description": "A feature ID which is the identifier(id) for the feature.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A list of media associated with the feature.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MediaResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The server cannot or will not process the request due to an apparent client error. See error response for details.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "The feature collection '{collectionId}' or feature with id:'{itemId}' could not be found. Please check it is a supported collection or feature.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "api-key": [],
+                        "oauth2": []
+                    }
+                ],
+                "tags": ["Features"],
+                "summary": "Stores one or more media files associated with a feature from the feature collection",
+                "operationId": "putMedia",
+                "parameters": [
+                    {
+                        "name": "collectionId",
+                        "in": "path",
+                        "description": "A known collection ID.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "survey_indication"
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "path",
+                        "description": "A feature ID which is the identifier(id) for the feature.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "filename": {
+                                        "type": "array",
+                                        "description": "One or more JPEG or PNG image files.",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "required": ["filename"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "A list of media files stored against the feature.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MediaResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The server cannot or will not process the request due to an apparent client error. See error response for details.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden. Caller lacks permission to upload media for this feature.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "The feature collection '{collectionId}' or feature with id:'{itemId}' could not be found. Please check it is a supported collection or feature.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/collections/{collectionId}/items/{itemId}/media/{mediaId}": {
+            "get": {
+                "security": [
+                    {
+                        "api-key": [],
+                        "oauth2": []
+                    }
+                ],
+                "tags": ["Features"],
+                "summary": "Downloads a media file for a feature from the feature collection",
+                "operationId": "getMediaItem",
+                "parameters": [
+                    {
+                        "name": "collectionId",
+                        "in": "path",
+                        "description": "A known collection ID.",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "survey_indication"
+                    },
+                    {
+                        "name": "itemId",
+                        "in": "path",
+                        "description": "A feature ID which is the identifier(id) for the feature.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
+                    {
+                        "name": "mediaId",
+                        "in": "path",
+                        "description": "The id of the media file to download.",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The media file for the feature.",
+                        "content": {
+                            "image/jpeg": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            },
+                            "image/png": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "202": {
+                        "description": "The media file cannot be downloaded at this time (for example, it is still being scanned for malware), try again later."
+                    },
+                    "400": {
+                        "description": "The server cannot or will not process the request due to an apparent client error. See error response for details.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Insufficient permissions to access the file or the file has been quarantined.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "The media file with id:'{mediaId}' could not be found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -957,6 +1220,44 @@
                         "type": "array",
                         "items": {
                             "$ref": "#/components/schemas/Timeseries"
+                        }
+                    }
+                }
+            },
+            "MediaResponse": {
+                "type": "object",
+                "properties": {
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Link"
+                        }
+                    },
+                    "media": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Media"
+                        }
+                    }
+                }
+            },
+            "Media": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "019a4f54-f58d-7c62-9bfd-b152fc822a62"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "gas_pipe.jpg"
+                    },
+                    "links": {
+                        "type": "array",
+                        "description": "Includes a 'self' link to download the media file.",
+                        "items": {
+                            "$ref": "#/components/schemas/Link"
                         }
                     }
                 }
