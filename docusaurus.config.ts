@@ -72,6 +72,8 @@ const config: Config = {
                     petstore: {
                         specPath: "openapi/ogc.api.json",
                         outputDir: "docs/ogcapi",
+                        template: "openapi/api.mustache",
+                        externalJsonProps: false,
                         sidebarOptions: {
                             groupPathsBy: "tag",
                         },
