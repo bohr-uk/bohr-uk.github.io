@@ -91,7 +91,7 @@
                     }
                 ],
                 "tags": ["Collections"],
-                "summary": "Get list of all Bohr OGC API feature collections",
+                "summary": "List all Bohr OGC API feature collections",
                 "description": "Get a list of all the available Bohr OGC API feature collections",
                 "operationId": "getAllCollections",
                 "responses": {
@@ -583,7 +583,7 @@
                     }
                 ],
                 "tags": ["Features"],
-                "summary": "Retrieve a list of stored media for a feature from the feature collection",
+                "summary": "List stored media",
                 "operationId": "getMedia",
                 "parameters": [
                     {
@@ -649,7 +649,7 @@
                     }
                 ],
                 "tags": ["Features"],
-                "summary": "Stores one or more media files associated with a feature from the feature collection",
+                "summary": "Store media files",
                 "operationId": "putMedia",
                 "parameters": [
                     {
@@ -747,7 +747,7 @@
                     }
                 ],
                 "tags": ["Features"],
-                "summary": "Downloads a media file for a feature from the feature collection",
+                "summary": "Download a media file",
                 "operationId": "getMediaItem",
                 "parameters": [
                     {
