@@ -1,0 +1,157 @@
+---
+id: get-media-item
+title: "Download a media file"
+description: "Download a media file"
+sidebar_label: "Download a media file"
+sidebar_position: 15
+hide_title: true
+hide_table_of_contents: true
+api: eJztV9tu2zgQ/RViXtoClOVbu67e0qZbGIvFFr0ACwTBghJHFhuJVEnKidfQvy+GuthJnG0TYPepfrAomuScmTkzPN6Dw6yxyu8gudiDqFV0hTS+5GBE44s5jdtLDl5sHCQX8CsK31h0QCtqtMIro9cSEtig/x2lEmuPFXC4iWrjFP0Kyewlh1pYUaFH64IpLSqEBDJTlpj1Z3BQGhKohS+Ag0SXWVV3J8AZu9LmWrPDBrY+nwAHi98aZVFC4m2DHFxWYCUg2YPf1WTCeav0BloOeCOqugxzjd3i7i+lpcqCB9DyEZPyWH0XTd7Fga3P2XWhsoIpx3yBTEnUXuUK7XMlX7Dc2DDdL38MYA65sZXwkEDTKHnbgWn/iU58DZ9jn6qQmX936nOAz0weEIcdLFclMm+YNNe6NEL+zw5ckjVXG+3QkYH5dEqP+7iP0J4IeWa0R+1pq6rEBuOvNW7o7Qegp0oLu4O25f3eWj96K22eT+ffhZ4JrY1nKY7xRsmEZ74gdqkK2XPyro8iZ8oT7ZxXZclSVHrDHB2BMgShEuW1sPiCM293TGyE0qwUHu2EUrF8KJQO7RbtgMVYdk3H07i2JkPX8ZxIgM4z2QR+CM1EXQuL2rOsVPRAa42dsE+I3ZANmQzgJHqhSncnO6Kuy74i46+OIJ0ItEm/YuaBQ22pA3nVcUPJU8m4W7feiowCdajTkTAdYOBQKa2qpoJkxaESN+P4wN6zN2/PZ/PFkgJZuc2PGD56H0qsC4svhGcmyxprUU4C0bzywcw7WvCxD1vPo+V0cT9va+2aPFdZCHyNtlLOKaNdSE02Ji2QbCgPGhfCsRRRs2+NsEJ7pVH+TMnjU7L8bmlfK18wJZNn+74Vt89YZppSsr7ic9Pon7F/ZOzbuwef932TiaPgA2H1qENJBPURRM6xROGwFWWDJFXo0qnQF6YXNRRZui4TiLez+KA/XLw/Vi9tTLrBxftOPrRxsB+P6QYOXWftEDS2hAQK72uXxLGo1SQ1hZ00V+HSG1TZJ0p2l89Rm42xFbX6DXfAhzv+z+jswzrqpsItX6CQaCkpg5Y7kKab4JCX5ro7v/GFservwLa3RuK9yS+3IBNc3WQlNm6SKVGVZqP0JDNVLGcLOVviMnq9SBfRcoqzSEwXiygV819erlZTKUXc2R8e2/lkGg+2KF3eXOF/YS8YCodTOjJTd7FNX6ev8lzKSCxe5dFyulpFQszS6PVMLpcLnKYvV6t4IjEXTUkX+zDqKah0bkJse56+MYVlf7x/y84+rFnERsnMgdLfEXU7m5BAg9o4X4lQ2X0aH6LwLaKPifR44+O6FIokbMeqfc/XC9jOQj8ZGQsckruKm0hL86PqDUZpZtCMlxwK4zwduN+nwuEXW7YtTX9r0Pb/FrbCKpGS+xd7kMrRWEKSi9LhPexji4PnH3sx+YI9qPBPejrUgN4daheA95V9y0mSwU9E9HSV/wTQfQaeDPdH9fsToA1UaC9bPrSVQx89yzKs/dG+I5F9q5u+f/cZeGgqt9vYVehZ/YDOPYnmuL91humbwnVy+X7fNci2Hdd3Pz24o3dszIcmf9v2HweHFZg=
+sidebar_class_name: "get api-method"
+info_path: docs/ogcapi/bohr-ogc-api-features
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading as={"h1"} className={"openapi__heading"} children={"Download a media file"}></Heading>
+
+<MethodEndpoint
+    method={"get"}
+    path={"/v1/collections/{collectionId}/items/{itemId}/media/{mediaId}"}
+    context={"endpoint"}
+></MethodEndpoint>
+
+Download a media file
+
+<Heading id={"request"} as={"h2"} className={"openapi-tabs__heading"}>
+    <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+    parameters={[
+        {
+            name: "collectionId",
+            in: "path",
+            description: "A known collection ID.",
+            required: true,
+            schema: { type: "string" },
+            example: "survey_indication",
+        },
+        {
+            name: "itemId",
+            in: "path",
+            description: "A feature ID which is the identifier(id) for the feature.",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+            example: "00000000-0000-0000-0000-000000000000",
+        },
+        {
+            name: "mediaId",
+            in: "path",
+            description: "The id of the media file to download.",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+            example: "00000000-0000-0000-0000-000000000000",
+        },
+    ]}
+></ParamsDetails>
+
+<RequestSchema title={"Body"}></RequestSchema>
+
+<StatusCodes
+    responses={{
+        "200": {
+            description: "The media file for the feature.",
+            content: {
+                "image/jpeg": { schema: { type: "string", format: "binary" } },
+                "image/png": { schema: { type: "string", format: "binary" } },
+            },
+        },
+        "202": {
+            description:
+                "The media file cannot be downloaded at this time (for example, it is still being scanned for malware), try again later.",
+        },
+        "400": {
+            description:
+                "The server cannot or will not process the request due to an apparent client error. See error response for details.",
+            content: {
+                "application/json": {
+                    schema: {
+                        type: "object",
+                        properties: {
+                            id: {
+                                type: "string",
+                                description: "A tracing identifier for the error.",
+                                minimum: 8,
+                                maximum: 8,
+                                example: "ABCD1234",
+                            },
+                            msg: {
+                                type: "string",
+                                description: "A description of the error that occurred.",
+                            },
+                        },
+                        title: "ErrorResponse",
+                    },
+                },
+            },
+        },
+        "403": {
+            description:
+                "Insufficient permissions to access the file or the file has been quarantined.",
+            content: {
+                "application/json": {
+                    schema: {
+                        type: "object",
+                        properties: {
+                            id: {
+                                type: "string",
+                                description: "A tracing identifier for the error.",
+                                minimum: 8,
+                                maximum: 8,
+                                example: "ABCD1234",
+                            },
+                            msg: {
+                                type: "string",
+                                description: "A description of the error that occurred.",
+                            },
+                        },
+                        title: "ErrorResponse",
+                    },
+                },
+            },
+        },
+        "404": {
+            description: "The media file with id:'{mediaId}' could not be found.",
+            content: {
+                "application/json": {
+                    schema: {
+                        type: "object",
+                        properties: {
+                            id: {
+                                type: "string",
+                                description: "A tracing identifier for the error.",
+                                minimum: 8,
+                                maximum: 8,
+                                example: "ABCD1234",
+                            },
+                            msg: {
+                                type: "string",
+                                description: "A description of the error that occurred.",
+                            },
+                        },
+                        title: "ErrorResponse",
+                    },
+                },
+            },
+        },
+    }}
+></StatusCodes>
